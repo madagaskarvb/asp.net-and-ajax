@@ -1,0 +1,80 @@
+﻿@page "{id:int}"
+@model CarpoolApp.Pages.Trips.DetailsModel
+@{
+    ViewData["Title"] = "Детали поездки";
+}
+
+<h1>Поездка: @Model.Trip.FromLocation &rarr; @Model.Trip.ToLocation</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Информация</h5>
+        <p class="card-text"><strong>Водитель:</strong> @(Model.Trip.Driver?.FullName ?? "Неизвестен")</p>
+        <p class="card-text"><strong>Время:</strong> @Model.Trip.DepartureTime.ToString("g")</p>
+        <p class="card-text"><strong>Цена:</strong> @Model.Trip.Price.ToString("C")</p>
+        <p class="card-text">
+            <strong>Машина:</strong> 
+            @if (string.IsNullOrEmpty(Model.Trip.CarInfo))
+            {
+                <span class="text-muted">Водитель не указал машину</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary fs-6">@Model.Trip.CarInfo</span>
+            }
+        </p>
+        <p class="card-text">
+            <strong>Свободных мест:</strong> 
+            <span id="seats-counter" class="badge bg-info text-dark fs-6">@Model.Trip.SeatsAvailable</span> 
+            из @Model.Trip.SeatsTotal
+        </p>
+        <p class="card-text">
+            <strong>Описание:</strong><br/>
+            @if (string.IsNullOrEmpty(Model.Trip.Description))
+            {
+                <span class="text-muted"><em>Водитель не добавил описание.</em></span>
+            }
+            else
+            {
+                @Model.Trip.Description
+            }
+        </p>
+    </div>
+</div>
+
+<div id="ajax-error" class="alert alert-danger d-none"></div>
+<div id="ajax-success" class="alert alert-success d-none"></div>
+
+@if (Model.IsDriver)
+{
+    <div class="alert alert-warning">Это ваша поездка. Вы не можете забронировать места.</div>
+}
+else if (Model.HasBooked)
+{
+    <div class="alert alert-success">Вы уже забронировали место в этой поездке.</div>
+}
+else if (Model.Trip.SeatsAvailable < 1)
+{
+    <div class="alert alert-danger">Свободных мест больше нет.</div>
+}
+else
+{
+    <button id="btn-book" class="btn btn-primary btn-lg" data-trip-id="@Model.Trip.Id">
+        Забронировать место
+    </button>
+}
+
+<hr />
+<h3>Пассажиры (<span id="passengers-count">@Model.Trip.Bookings.Count(b => b.Status == CarpoolApp.Models.Entities.Enums.BookingStatus.Booked)</span>)</h3>
+<ul id="passengers-list">
+    @foreach (var booking in Model.Trip.Bookings.Where(b => b.Status == CarpoolApp.Models.Entities.Enums.BookingStatus.Booked))
+    {
+        <li>@booking.Passenger?.FullName</li>
+    }
+</ul>
+
+<a asp-page="./Index" class="btn btn-outline-secondary mt-3">Назад к списку</a>
+
+@section Scripts {
+    <script src="~/js/trip-details.js"></script>
+}

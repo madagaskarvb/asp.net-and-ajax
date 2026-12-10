@@ -1,0 +1,63 @@
+﻿@page
+@model CarpoolApp.Pages.Trips.CreateModel
+@{
+    ViewData["Title"] = "Создать поездку";
+}
+
+<h1>Создать поездку</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <!-- Отображение общих ошибок валидации -->
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Trip.FromLocation" class="control-label">Откуда</label>
+                <input asp-for="Trip.FromLocation" class="form-control" />
+                <span asp-validation-for="Trip.FromLocation" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Trip.ToLocation" class="control-label">Куда</label>
+                <input asp-for="Trip.ToLocation" class="form-control" />
+                <span asp-validation-for="Trip.ToLocation" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Trip.DepartureTime" class="control-label">Время отправления</label>
+                <input asp-for="Trip.DepartureTime" class="form-control" type="datetime-local" />
+                <span asp-validation-for="Trip.DepartureTime" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Trip.SeatsTotal" class="control-label">Всего мест</label>
+                <input asp-for="Trip.SeatsTotal" class="form-control" type="number" />
+                <span asp-validation-for="Trip.SeatsTotal" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Trip.Price" class="control-label">Цена</label>
+                <input asp-for="Trip.Price" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="Trip.Price" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Trip.CarInfo" class="control-label">Машина (модель и номер)</label>
+                <input asp-for="Trip.CarInfo" class="form-control" placeholder="Например: Белая Lada Vesta, В888ВВ|88" />
+                <span asp-validation-for="Trip.CarInfo" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Trip.Description" class="control-label">Описание</label>
+                <textarea asp-for="Trip.Description" class="form-control"></textarea>
+                <span asp-validation-for="Trip.Description" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Опубликовать</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Подключаем скрипты для клиентской валидации -->
+    <partial name="_ValidationScriptsPartial" />
+}

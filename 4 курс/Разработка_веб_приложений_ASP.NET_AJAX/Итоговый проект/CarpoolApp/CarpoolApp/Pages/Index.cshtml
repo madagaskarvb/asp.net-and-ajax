@@ -1,0 +1,77 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="container mt-5">
+    <!-- Главный баннер -->
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-7">
+            <h1 class="display-4 fw-bold text-primary mb-3">Путешествуйте вместе с CarpoolApp</h1>
+            <p class="lead mb-4">
+                Удобный сервис для поиска попутчиков. Делите расходы на дорогу, находите новых друзей 
+                и заботьтесь об экологии. Водители предлагают свободные места, а пассажиры могут 
+                быстро и недорого добраться до нужной точки.
+            </p>
+            <div class="d-grid gap-3 d-sm-flex justify-content-sm-start">
+                <a asp-page="/Trips/Index" class="btn btn-primary btn-lg px-4 gap-3">
+                    Найти поездку
+                </a>
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <a asp-page="/Trips/Create" class="btn btn-outline-secondary btn-lg px-4">
+                        Предложить поездку
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="col-lg-5 mt-4 mt-lg-0 text-center">
+            <!-- Простая SVG-иллюстрация (машина на дороге) -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" class="img-fluid" style="max-height: 250px;">
+                <rect x="50" y="100" width="400" height="100" rx="10" fill="#e9ecef" stroke="#6c757d" stroke-width="4"/>
+                <path d="M 50 150 L 450 150" stroke="#adb5bd" stroke-width="6" stroke-dasharray="20, 10"/>
+                <circle cx="120" cy="210" r="30" fill="#343a40" />
+                <circle cx="120" cy="210" r="15" fill="#adb5bd" />
+                <circle cx="380" cy="210" r="30" fill="#343a40" />
+                <circle cx="380" cy="210" r="15" fill="#adb5bd" />
+                <path d="M 150 100 L 200 40 L 300 40 L 350 100 Z" fill="#0d6efd" opacity="0.8"/>
+                <circle cx="250" cy="70" r="15" fill="#fff" opacity="0.5"/>
+                <circle cx="300" cy="70" r="15" fill="#fff" opacity="0.5"/>
+            </svg>
+        </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <!-- Блок с преимуществами (для красоты) -->
+    <div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
+        <div class="col d-flex align-items-start">
+            <div class="icon-square text-bg-light d-inline-flex align-items-center justify-content-center fs-4 flex-shrink-0 me-3" style="width: 3rem; height: 3rem; border-radius: 0.5rem;">
+                💰
+            </div>
+            <div>
+                <h3 class="fs-4 text-body-emphasis">Экономия</h3>
+                <p>Разделите стоимость бензина и плату за проезд с другими пассажирами. Поездки становятся в разы дешевле.</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <div class="icon-square text-bg-light d-inline-flex align-items-center justify-content-center fs-4 flex-shrink-0 me-3" style="width: 3rem; height: 3rem; border-radius: 0.5rem;">
+                🤝
+            </div>
+            <div>
+                <h3 class="fs-4 text-body-emphasis">Безопасность</h3>
+                <p>Просматривайте профили водителей, их рейтинги и отзывы. Все пользователи проходят регистрацию на сайте.</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <div class="icon-square text-bg-light d-inline-flex align-items-center justify-content-center fs-4 flex-shrink-0 me-3" style="width: 3rem; height: 3rem; border-radius: 0.5rem;">
+                🌱
+            </div>
+            <div>
+                <h3 class="fs-4 text-body-emphasis">Экология</h3>
+                <p>Меньше машин на дорогах — меньше выхлопных газов. Совместные поездки помогают сохранять природу.</p>
+            </div>
+        </div>
+    </div>
+</div>

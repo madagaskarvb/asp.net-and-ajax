@@ -1,0 +1,45 @@
+﻿@page
+@model CarpoolApp.Pages.Bookings.MyModel
+@{
+    ViewData["Title"] = "Мои брони";
+}
+
+<h1>Мои брони</h1>
+<hr />
+
+@if (!Model.MyBookings.Any())
+{
+    <div class="alert alert-info">
+        У вас пока нет активных бронирований.
+    </div>
+    <a asp-page="/Trips/Index" class="btn btn-primary">Найти поездку</a>
+}
+else
+{
+    <table class="table table-striped mt-3 align-middle">
+        <thead>
+            <tr>
+                <th>Маршрут</th>
+                <th>Время отправления</th>
+                <th>Водитель</th>
+                <th>Цена</th>
+                <th>Действие</th> <!-- Колонка для кнопки -->
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var booking in Model.MyBookings)
+            {
+                <tr>
+                    <td>@booking.Trip?.FromLocation &rarr; @booking.Trip?.ToLocation</td>
+                    <td>@booking.Trip?.DepartureTime.ToString("g")</td>
+                    <td>@booking.Trip?.Driver?.FullName</td>
+                    <td>@booking.Trip?.Price.ToString("C")</td>
+                    <td>
+                        <!-- Кнопка перехода на детали (используем TripId из брони) -->
+                        <a asp-page="/Trips/Details" asp-route-id="@booking.TripId" class="btn btn-sm btn-outline-primary">Детали</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

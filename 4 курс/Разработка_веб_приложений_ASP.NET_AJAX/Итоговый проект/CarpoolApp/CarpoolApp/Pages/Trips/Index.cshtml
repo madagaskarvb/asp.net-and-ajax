@@ -1,0 +1,48 @@
+﻿@page
+@model CarpoolApp.Pages.Trips.IndexModel
+@{
+    ViewData["Title"] = "Доступные поездки";
+}
+
+<div class="d-flex justify-content-between align-items-center">
+    <h1>Доступные поездки</h1>
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <a asp-page="./Create" class="btn btn-success">Создать поездку</a>
+    }
+</div>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Откуда</th>
+            <th>Куда</th>
+            <th>Время</th>
+            <th>Места</th>
+            <th>Цена</th>
+            <th>Водитель</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Trips)
+        {
+            <tr>
+                <td>@item.FromLocation</td>
+                <td>@item.ToLocation</td>
+                <td>@item.DepartureTime.ToString("g")</td>
+                <td>@item.SeatsAvailable / @item.SeatsTotal</td>
+                <td>@item.Price.ToString("C")</td>
+                <td>@item.Driver?.FullName</td>
+                <td>
+                    <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Детали</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Trips.Any())
+{
+    <p class="text-muted">Пока нет доступных поездок. Станьте первым водителем!</p>
+}

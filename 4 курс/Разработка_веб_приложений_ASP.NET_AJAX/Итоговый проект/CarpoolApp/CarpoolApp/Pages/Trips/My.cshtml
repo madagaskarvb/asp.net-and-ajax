@@ -1,0 +1,41 @@
+﻿@page
+@model CarpoolApp.Pages.Trips.MyModel
+@{
+    ViewData["Title"] = "Мои поездки";
+}
+
+<h1>Мои поездки (как водителя)</h1>
+
+<table class="table table-striped mt-3 align-middle">
+    <thead>
+        <tr>
+            <th>Маршрут</th>
+            <th>Время</th>
+            <th>Места</th>
+            <th>Статус</th>
+            <th>Брони</th>
+            <th>Действие</th> <!-- Новая колонка -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.MyTrips)
+        {
+            <tr>
+                <td>@item.FromLocation &rarr; @item.ToLocation</td>
+                <td>@item.DepartureTime.ToString("g")</td>
+                <td>@item.SeatsAvailable / @item.SeatsTotal</td>
+                <td>@item.Status</td>
+                <td>@item.Bookings.Count(b => b.Status == CarpoolApp.Models.Entities.Enums.BookingStatus.Booked) чел.</td>
+                <td>
+                    <!-- Кнопка перехода на детали -->
+                    <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Детали</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.MyTrips.Any())
+{
+    <p class="text-muted">Вы еще не создавали поездок.</p>
+}

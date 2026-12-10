@@ -1,0 +1,33 @@
+@host = https://localhost:7054
+@token = ВСТАВЬТЕ_СЮДА_ВАШ_ТОКЕН_ИЗ_POWERSHELL_ИЛИ_SWAGGER
+
+### 1. Получить JWT токен (Авторизация)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@carpool.com",
+  "password": "Admin123!"
+}
+
+### 2. Получить список поездок (V1)
+GET {{host}}/api/v1/trips
+Authorization: Bearer {{token}}
+
+### 3. Создать поездку (V1)
+POST {{host}}/api/v1/trips
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "fromLocation": "Москва",
+  "toLocation": "Санкт-Петербург",
+  "departureTime": "2026-12-01T10:00:00Z",
+  "seatsTotal": 3,
+  "price": 1500,
+  "description": "Поеду с комфортом"
+}
+
+### 4. Получить список поездок (V2 - с рейтингом)
+GET {{host}}/api/v2/trips
+Authorization: Bearer {{token}}
